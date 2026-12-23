@@ -1,0 +1,10 @@
+[workspace]
+resolver = "3"
+members = ["programs/*"]
+
+[workspace.package]
+edition = "2024"
+
+[profile.release]
+panic = "abort"
+strip = true
