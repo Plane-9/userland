@@ -40,15 +40,32 @@ fn main() {
     }
 
     let shell = field(&user, "shell").unwrap_or_else(|| "/bin/sh".to_string());
+    let name = shell.rsplit('/').next().unwrap_or(&shell);
+    // Ctrl+C interrupts the shell and what it runs.
+    if let Some(group) = group() {
+        console(&format!("fg={group}"));
+    }
     // Returns only on failure.
     let error = Command::new(&shell)
+        .arg0(format!("-{name}"))
         .args(std::env::args_os().skip(1))
         .env("HOME", &home)
         .env("USER", &user)
         .env("SHELL", &shell)
+        .env("PATH", "/bin")
         .exec();
     eprintln!("login: cannot run {shell}: {error}");
     process::exit(1);
+}
+
+/// Returns the note group of this process.
+fn group() -> Option<u32> {
+    fs::read_to_string("/proc/self/status")
+        .ok()?
+        .lines()
+        .find_map(|line| line.strip_prefix("group "))?
+        .parse()
+        .ok()
 }
 
 fn log_in() -> String {
