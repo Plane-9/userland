@@ -169,6 +169,8 @@ impl Supervisor {
             return;
         };
         self.save_pids();
+        // Whatever it left running would get in the way of the next one.
+        kill(pid);
 
         let restart = lock(&self.state).graph.service(&name).map(|s| s.restart);
         if process.stopping.is_some() {
@@ -285,16 +287,19 @@ fn command(service: &Service) -> Command {
     if let Some(cwd) = &service.cwd {
         command.current_dir(cwd);
     }
+    // SAFETY: the child is a full copy of this process, and std is ready to allocate in it.
+    unsafe { command.pre_exec(plane9::process::start_job) };
     command
 }
 
-/// Asks the note group of `pid` to end.
+/// Asks every process of the service that `pid` started to end.
 fn terminate(pid: u32) {
-    let _ = fs::write(format!("/proc/{pid}/notepg"), "terminate");
+    let _ = plane9::process::note_job(pid, "terminate");
 }
 
+/// Ends every process of the service that `pid` started.
 fn kill(pid: u32) {
-    let _ = fs::write(format!("/proc/{pid}/ctrl"), "dead");
+    let _ = plane9::process::note_job(pid, "kill");
 }
 
 fn end_leftovers() {
