@@ -10,7 +10,8 @@ use std::path::Path;
 use crate::{check, raw};
 
 /// Defines the provider type `name` and returns the channel its requests arrive on.
-/// Fails with `AlreadyExists` if someone serves it. Closing the channel undefines it.
+/// Fails with `AlreadyExists` if someone serves it, and with `PermissionDenied` if the caller
+/// is not the superuser. Closing the channel undefines it.
 pub fn define_provider(name: &str) -> io::Result<File> {
     let name = CString::new(name)?;
     // SAFETY: `name` is NUL-terminated.
