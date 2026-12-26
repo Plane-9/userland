@@ -34,6 +34,8 @@ unsafe extern "C" {
     pub fn __close(fd: u32) -> i64;
     pub fn __fdflags(fd: u32, flags: u64) -> i64;
     pub fn _exit(status: c_int) -> !;
+    /// Ends the process as if the note had killed it.
+    pub fn __exit_note(note: *const c_char, len: usize) -> !;
     pub fn __deffsp(name: *const c_char) -> i64;
     pub fn __create(path: *const c_char, args: *const c_char, args_len: usize) -> i64;
     pub fn __create_attachment(

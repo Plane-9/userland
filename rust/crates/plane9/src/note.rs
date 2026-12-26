@@ -42,8 +42,8 @@ pub unsafe fn notify(handler: fn(&[u8])) -> io::Result<()> {
 pub fn ignore_interrupts() -> io::Result<()> {
     fn handler(note: &[u8]) {
         if note != b"interrupt" && note != b"pipe" {
-            // SAFETY: `_exit` is safe wherever the note arrived.
-            unsafe { raw::_exit(1) }
+            // SAFETY: the note is valid, and this is safe wherever it arrived.
+            unsafe { raw::__exit_note(note.as_ptr().cast(), note.len()) }
         }
     }
     // SAFETY: the handler only compares bytes and exits.
