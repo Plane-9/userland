@@ -16,6 +16,16 @@ Then build every binary into `./build`, or into the directory given:
 ./build.sh [build-dir]
 ```
 
+To put them in the images of the kernel, with the services that start them:
+
+```sh
+../kernel/scripts/build-user.sh
+./install.sh [kernel-dir]          # default: ../kernel
+../kernel/scripts/make-disk.sh     # overwrites ../kernel/disk.img
+```
+
+A program that is a service has its definition in `<name>/<name>.toml`.
+
 Set `PLANE9_PREFIX` if the toolchain is not in `~/.local/plane9`.
 
 ## Layout
