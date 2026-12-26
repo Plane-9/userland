@@ -10,5 +10,5 @@ panic = "abort"
 strip = true
 
 [patch.crates-io]
-libc = { path = "../../rust-libc" }
-ring = { path = "../../ring" }
+libc = { git = "https://github.com/Plane-9/rust-libc", rev = "7ba20fcea99ebb7caa242cfc3335ae159febbca1" }
+ring = { git = "https://github.com/Plane-9/ring", rev = "6d107f69a7fa3d5b2f3a8c8b5aa1f991e6dd5024" }

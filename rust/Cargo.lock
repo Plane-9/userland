@@ -182,10 +182,12 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 [[package]]
 name = "fsp"
 version = "0.1.0"
+source = "git+https://github.com/Plane-9/fsp?rev=2fe33b746383415646ef17ef7bab16a2c47e8325#2fe33b746383415646ef17ef7bab16a2c47e8325"
 
 [[package]]
 name = "fsp-server"
 version = "0.1.0"
+source = "git+https://github.com/Plane-9/fsp?rev=2fe33b746383415646ef17ef7bab16a2c47e8325#2fe33b746383415646ef17ef7bab16a2c47e8325"
 dependencies = [
  "fsp",
  "fsproto",
@@ -194,6 +196,7 @@ dependencies = [
 [[package]]
 name = "fsproto"
 version = "0.1.0"
+source = "git+https://github.com/Plane-9/fsp?rev=2fe33b746383415646ef17ef7bab16a2c47e8325#2fe33b746383415646ef17ef7bab16a2c47e8325"
 dependencies = [
  "fsp",
 ]
@@ -270,6 +273,7 @@ checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
 [[package]]
 name = "libc"
 version = "0.2.191"
+source = "git+https://github.com/Plane-9/rust-libc?rev=7ba20fcea99ebb7caa242cfc3335ae159febbca1#7ba20fcea99ebb7caa242cfc3335ae159febbca1"
 
 [[package]]
 name = "login"
@@ -338,6 +342,7 @@ dependencies = [
 [[package]]
 name = "ring"
 version = "0.17.14"
+source = "git+https://github.com/Plane-9/ring?rev=6d107f69a7fa3d5b2f3a8c8b5aa1f991e6dd5024#6d107f69a7fa3d5b2f3a8c8b5aa1f991e6dd5024"
 dependencies = [
  "cc",
  "cfg-if",

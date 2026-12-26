@@ -7,5 +7,5 @@ edition.workspace = true
 clap = { version = "4.6.10", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 toml = "1.2.3"
-fsp-server = { path = "../../../../fsp/crates/fsp-server" }
+fsp-server = { git = "https://github.com/Plane-9/fsp", rev = "2fe33b746383415646ef17ef7bab16a2c47e8325" }
 plane9 = { path = "../../crates/plane9" }
