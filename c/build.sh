@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build each directory of programs/ into a binary of the same name.
+# Build each directory of programs/ into a binary of the same name, from its .c files or
+# with its own build.sh if it has one.
 #
 #   c/build.sh <build-dir>
 set -euo pipefail
@@ -14,5 +15,9 @@ shopt -s nullglob
 for dir in "$root"/programs/*/; do
     name="$(basename "$dir")"
     echo "cc $name"
+    if [ -x "$dir/build.sh" ]; then
+        "$dir/build.sh" "$out/$name" "$root/target/$name"
+        continue
+    fi
     "$cc" -std=c11 -O2 -Wall -Wextra "$dir"*.c -o "$out/$name"
 done

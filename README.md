@@ -29,7 +29,8 @@ A program that is a service has its definition in `<name>/<name>.toml`.
 Set `PLANE9_PREFIX` if the toolchain is not in `~/.local/plane9`.
 
 ## Layout
-- `c/programs/<name>/`: a C program, built from its `.c` files.
+- `c/programs/<name>/`: a C program, built from its `.c` files, or by its own `build.sh`.
+  `dash` has one, which downloads its source the first time. It is also `/bin/sh`.
 - `rust/programs/<name>/`: a Rust crate, added to the workspace automatically.
 
 Program names must be unique across both.
