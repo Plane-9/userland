@@ -10,6 +10,7 @@ use crate::service::{self, Restart, Service};
 pub const REGISTRY_PATH: &str = "/lib/sys9";
 const REGISTRY_FILE: &str = "registry.toml";
 const SERVICE_DIR: &str = "services";
+pub const TESTRUN: &str = "testrun";
 
 #[derive(Debug, Default, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -30,6 +31,21 @@ pub fn login() -> Service {
         restart: Restart::Always,
         requires: Vec::new(),
         after: Vec::new(),
+    }
+}
+
+/// Returns the service that runs the commands of a test run, once `others` are up.
+pub fn testrun(others: &[Service]) -> Service {
+    Service {
+        name: TESTRUN.into(),
+        description: "Commands of a test run".into(),
+        command: "/bin/testrun".into(),
+        args: Vec::new(),
+        env: Default::default(),
+        cwd: None,
+        restart: Restart::Never,
+        requires: Vec::new(),
+        after: others.iter().map(|service| service.name.clone()).collect(),
     }
 }
 

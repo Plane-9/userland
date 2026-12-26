@@ -18,6 +18,7 @@ use crate::service::{Restart, Service};
 
 /// Pids of the running services, so the next supervisor can end them.
 const PIDS: &str = "/etc/sys9.pids";
+const BOOT_COMMANDS: &str = "/dev/boot/commands";
 const TICK: Duration = Duration::from_millis(100);
 /// A service that exits sooner than this is not restarted at once.
 const QUICK: Duration = Duration::from_secs(1);
@@ -71,19 +72,35 @@ pub fn run() -> Result<(), Box<dyn Error>> {
     .run(requests)
 }
 
-/// Loads the registry and the console login, or only the login if the registry is broken.
+/// Loads the registry and adds what uses the console: the login, or the commands of a test
+/// run. Only starts the latter if the registry is broken.
 fn load() -> State {
+    let testing = is_test_run();
     let registry =
         registry::load(Path::new(registry::REGISTRY_PATH)).and_then(|(registry, mut services)| {
-            if !services.iter().any(|s| s.name == "login") {
+            if testing {
+                services.retain(|s| s.name != "login" && s.name != registry::TESTRUN);
+                services.push(registry::testrun(&services));
+            } else if !services.iter().any(|s| s.name == "login") {
                 services.push(registry::login());
             }
             Ok(state(services, registry.required_services)?)
         });
     registry.unwrap_or_else(|error| {
-        eprintln!("sys9: {error}; only starting login");
-        state(vec![registry::login()], Vec::new()).expect("the built-in login is valid")
+        let service = if testing {
+            registry::testrun(&[])
+        } else {
+            registry::login()
+        };
+        eprintln!("sys9: {error}; only starting {}", service.name);
+        state(vec![service], Vec::new()).expect("the built-in service is valid")
     })
+}
+
+/// Returns whether the kernel was given commands to run. They only come from QEMU, never from
+/// the disk, since running them skips the password.
+fn is_test_run() -> bool {
+    fs::read(BOOT_COMMANDS).is_ok_and(|commands| !commands.is_empty())
 }
 
 fn state(services: Vec<Service>, required: Vec<String>) -> Result<State, String> {
