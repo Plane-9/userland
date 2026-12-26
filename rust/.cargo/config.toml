@@ -1,0 +1,6 @@
+# plane9-cargo puts these tools in PATH.
+[env]
+CC_x86_64_unknown_plane9 = "x86_64-unknown-plane9-gcc"
+AR_x86_64_unknown_plane9 = "x86_64-unknown-plane9-ar"
+# The cc crate adds -fPIC, but plane9.ld does not lay out the GOT for it.
+CFLAGS_x86_64_unknown_plane9 = "-fno-pic"

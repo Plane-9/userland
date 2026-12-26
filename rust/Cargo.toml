@@ -11,3 +11,4 @@ strip = true
 
 [patch.crates-io]
 libc = { path = "../../rust-libc" }
+ring = { path = "../../ring" }
