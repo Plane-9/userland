@@ -1,0 +1,4 @@
+name = "netd"
+description = "Network stack, served at /etc/netd"
+command = "/bin/netd"
+restart = "always"
