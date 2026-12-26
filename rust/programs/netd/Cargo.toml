@@ -1,0 +1,36 @@
+[package]
+name = "netd"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+fsp-server = { path = "../../../../fsp/crates/fsp-server" }
+plane9 = { path = "../../crates/plane9" }
+
+[dependencies.smoltcp]
+version = "0.14.0"
+default-features = false
+features = [
+    "std",
+    "medium-ethernet",
+    "medium-ip",
+    "proto-ipv4",
+    "proto-ipv4-fragmentation",
+    "auto-icmp-echo-reply",
+    "socket-tcp",
+    "socket-udp",
+    "socket-icmp",
+    "socket-dhcpv4",
+    "socket-dns",
+    "iface-max-addr-count-8",
+    "iface-neighbor-cache-count-64",
+    "assembler-max-segment-count-32",
+    "fragmentation-buffer-size-65536",
+    "reassembly-buffer-size-65536",
+    "reassembly-buffer-count-4",
+    "dns-max-result-count-8",
+    "dns-max-server-count-4",
+]
+
+[dev-dependencies]
+fsproto = { path = "../../../../fsp/crates/fsproto" }
